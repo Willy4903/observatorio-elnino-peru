@@ -54,7 +54,7 @@ test('tres tarjetas ilustradas y fuentes oficiales separadas',()=>{
   assert.ok(html.includes('https://enfen.imarpe.gob.pe/comunicados/'));
 });
 
-test('responsive y dos actualizaciones programadas',()=>{
+test('responsive y doce actualizaciones programadas',()=>{
   assert.match(css,/@media\(max-width:760px\)/);
   assert.match(css,/@media\(max-width:620px\)/);
   assert.match(css,/grid-template-columns:1fr/);
@@ -62,6 +62,6 @@ test('responsive y dos actualizaciones programadas',()=>{
   assert.ok(html.includes('id="stage-motion"'));
   assert.ok(html.includes('id="radar-sphere"'));
   const wf=readFileSync(new URL('../.github/workflows/monitor.yml',import.meta.url),'utf8');
-  assert.ok(wf.includes("'5 13 * * *'"));
-  assert.ok(wf.includes("'5 1 * * *'"));
+  const crons=[...wf.matchAll(/^\s*- cron:\s*["']([^"']+)["']/gm)].map(m=>m[1]);
+  assert.deepEqual(crons,['5 */2 * * *']);
 });
