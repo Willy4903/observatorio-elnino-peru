@@ -20,8 +20,8 @@ test('los filtros complejos conservan sus identificadores y se muestran bajo dem
   assert.ok(html.includes('assets/simple.css'));
   assert.ok(css.includes('@media(max-width:800px)'));
 });
-test('se programan exactamente dos ventanas de actualización en hora de Lima',()=>{
-  const crons=[...workflow.matchAll(/^\s*- cron:\s*'([^']+)'/gm)].map(m=>m[1]);
-  assert.deepEqual(crons,['5 13 * * *','5 1 * * *']);
-  assert.ok(pipeline.includes('08:05 y 20:05 de Lima'));
+test('se programan doce ventanas cada dos horas en hora de Lima',()=>{
+  const crons=[...workflow.matchAll(/^\s*- cron:\s*["']([^"']+)["']/gm)].map(m=>m[1]);
+  assert.deepEqual(crons,['5 */2 * * *']);
+  assert.ok(pipeline.includes('cada dos horas al minuto 05'));
 });
