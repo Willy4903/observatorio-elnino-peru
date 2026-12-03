@@ -1,4 +1,5 @@
 name: Actualizar y publicar observatorio
+# Revisión integral solicitada el 03/12/2026; se conserva la frecuencia configurada.
 on:
   push:
     branches: [main]
