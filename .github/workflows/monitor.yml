@@ -4,10 +4,8 @@ on:
     branches: [main]
     paths-ignore: ['site/data/**', 'docs/**', 'README.md']
   schedule:
-    # Dos publicaciones programadas al dia: 08:05 y 20:05, hora de Lima (UTC-5).
-    # GitHub Actions puede retrasar el inicio real de las ejecuciones.
-    - cron: '5 13 * * *'
-    - cron: '5 1 * * *'
+    # Cada dos horas; se respetan los intervalos de cada fuente.
+    - cron: "5 */2 * * *"
   workflow_dispatch:
     inputs:
       force:
